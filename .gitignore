@@ -1,0 +1,11 @@
+__pycache__/
+payload/
+backups/
+manifest.json
+coverage*.json
+*-draft.json
+*-review.json
+*.gguf
+*.zip
+*.log
+*.part
