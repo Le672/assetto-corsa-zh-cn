@@ -13,7 +13,9 @@ def apply(pkg):
  if MARK in before:raise ValueError('Tooltip adapter already present.')
  extra=(HERE/'launcher-tooltips.js').read_bytes()
  if not extra.startswith(MARK):raise ValueError('Unexpected translation adapter.')
- after=before.rstrip()+b'\r\n\r\n'+extra
+ labels=(HERE/'stock-labels.js').read_bytes()
+ if not labels.startswith(b'/* AC-ZH-CN: labels sourced'):raise ValueError('Unexpected stock content adapter.')
+ after=before.rstrip()+b'\r\n\r\n'+extra+b'\r\n\r\n'+labels
  dest.write_bytes(after)
  data[REL]['payload_sha256']=sha(after);data[REL]['bytes']=len(after)
  manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
